@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS public.transactions (
   description TEXT NOT NULL,
   amount NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
   category TEXT NOT NULL DEFAULT 'General',
-  date TEXT NOT NULL,
+  date DATE NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatMoney } from '@/shared/utils/formatters';
+import { formatMoney, formatDisplayDate } from '@/shared/utils/formatters';
 import { getCategoryIcon } from '@/shared/constants/categories';
 
 export function TransactionItem({ transaction, onDelete }) {
@@ -42,7 +42,7 @@ export function TransactionItem({ transaction, onDelete }) {
             {/* Metadatos visibles en Desktop (>= sm) */}
             <div className="hidden sm:flex items-center gap-2 text-xs text-on-surface-variant mt-0.5">
               <span className="material-symbols-outlined text-[14px]">event</span>
-              <span>{transaction.date}</span>
+              <span>{formatDisplayDate(transaction.date)}</span>
               <span className="text-outline-variant">•</span>
               <span>{isIncome ? 'Ingreso acreditado' : 'Gasto registrado'}</span>
             </div>
@@ -76,7 +76,7 @@ export function TransactionItem({ transaction, onDelete }) {
           </span>
           <span className="flex items-center gap-1">
             <span className="material-symbols-outlined text-[13px]">event</span>
-            <span>{transaction.date}</span>
+            <span>{formatDisplayDate(transaction.date)}</span>
           </span>
         </div>
 

@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { transactionService } from '@/features/transactions/services/transactionService';
-import { formatDisplayDate } from '@/shared/utils/formatters';
 import { calculateMetrics } from '@/features/dashboard/utils/metrics';
 
 const CLOUD_ERROR =
@@ -43,7 +42,7 @@ export function useTransactions() {
       description: cleanDesc,
       amount: numericAmount,
       category: category || 'General',
-      date: formatDisplayDate(date),
+      date, // ISO (YYYY-MM-DD); el formato legible se aplica al mostrar
     };
 
     try {

@@ -6,7 +6,7 @@ export function BudgetSection({ metrics, monthlyBudget, onSaveBudget }) {
   const [tempBudget, setTempBudget] = useState(monthlyBudget);
 
   const currentMonth = getCurrentMonthYear();
-  const totalSpent = metrics.expense;
+  const totalSpent = metrics.monthlyExpense;
   const remaining = monthlyBudget - totalSpent;
   const percentageSpent = monthlyBudget > 0 ? Math.min(150, (totalSpent / monthlyBudget) * 100) : 0;
 
