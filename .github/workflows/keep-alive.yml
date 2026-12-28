@@ -2,7 +2,9 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: '0 12 */3 * *'
+    # Dos veces por día: Supabase evalúa la actividad de base de datos de la última semana.
+    - cron: '17 6 * * *'
+    - cron: '17 18 * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -19,7 +21,12 @@ jobs:
         run: |
           : "${SUPABASE_URL:?falta el secret SUPABASE_URL}"
           : "${SUPABASE_ANON_KEY:?falta el secret SUPABASE_ANON_KEY}"
-          curl --fail --silent --show-error \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            "$SUPABASE_URL/rest/v1/transactions?select=id&limit=1"
+
+          # Varias consultas SELECT reales por corrida, con reintentos.
+          for i in 1 2 3 4 5; do
+            curl --fail --silent --show-error --retry 3 --retry-delay 10 --retry-all-errors \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              "$SUPABASE_URL/rest/v1/transactions?select=id&limit=1" > /dev/null
+            sleep 2
+          done
